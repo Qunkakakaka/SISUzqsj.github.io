@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>智启思教・AI赋能课堂思维转型研修营</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: #f5f8fc;
+            color: #1d2b3a;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* =======================
+           Header
+        ======================== */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 82px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 91, 172, 0.08);
+        }
+
+        .nav-container {
+            width: 1200px;
+            max-width: 92%;
+            height: 100%;
+            margin: auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #005BAC;
+            letter-spacing: 1px;
+        }
+
+        .logo-sub {
+            font-size: 12px;
+            color: #7d8ca3;
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 42px;
+        }
+
+        nav li {
+            position: relative;
+            font-size: 16px;
+            color: #234;
+            transition: .3s;
+        }
+
+        nav li::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 0%;
+            height: 2px;
+            background: #005BAC;
+            transition: .3s;
+        }
+
+        nav li:hover {
+            color: #005BAC;
+        }
+
+        nav li:hover::after {
+            width: 100%;
+        }
+
+        /* =======================
+           Hero
+        ======================== */
+
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 760px;
+
+            background: linear-gradient(rgba(0, 43, 84, 0.62),
+            rgba(0, 43, 84, 0.48)),
+            url("../static/aa90e259374a3dd53c1224464b20031.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background: radial-gradient(circle at 20% 20%,
+            rgba(255, 255, 255, 0.18),
+            transparent 35%),
+            radial-gradient(circle at 80% 30%,
+                    rgba(120, 180, 255, 0.18),
+                    transparent 30%);
+
+            animation: bgMove 12s ease-in-out infinite alternate;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px),
+            linear-gradient(90deg,
+                    rgba(255, 255, 255, 0.03) 1px,
+                    transparent 1px);
+
+            background-size: 60px 60px;
+            opacity: .4;
+        }
+
+        @keyframes bgMove {
+
+            from {
+                transform: translateX(-20px);
+            }
+
+            to {
+                transform: translateX(20px);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 5;
+
+            width: 1200px;
+            max-width: 92%;
+            margin: auto;
+
+            color: white;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 8px 18px;
+
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 30px;
+
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(4px);
+
+            font-size: 14px;
+            letter-spacing: 1px;
+
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-size: 68px;
+            line-height: 1.2;
+            font-weight: 700;
+            margin-bottom: 24px;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            width: 760px;
+            max-width: 100%;
+
+            font-size: 20px;
+            line-height: 1.9;
+
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .hero-buttons {
+            margin-top: 42px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            padding: 16px 42px;
+            background: #005BAC;
+            color: white;
+            border-radius: 4px;
+            font-size: 16px;
+
+            transition: .35s;
+
+            box-shadow: 0 8px 24px rgba(0, 91, 172, 0.28);
+        }
+
+        .btn-primary:hover {
+            background: #0b6bc3;
+            transform: translateY(-3px);
+        }
+
+        /* =======================
+           Floating Cards
+        ======================== */
+
+        .floating-cards {
+            position: absolute;
+            right: 7%;
+            bottom: 90px;
+            z-index: 6;
+
+            display: flex;
+            gap: 20px;
+        }
+
+        .float-card {
+            width: 220px;
+            padding: 24px;
+
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(14px);
+
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 18px;
+
+            color: white;
+
+            transition: .35s;
+        }
+
+        .float-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .float-card h3 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .float-card p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        /* =======================
+           Stars
+        ======================== */
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .stars span {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+
+            background: white;
+            border-radius: 50%;
+
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        .stars span:nth-child(1) {
+            top: 18%;
+            left: 12%;
+            animation-delay: 0s;
+        }
+
+        .stars span:nth-child(2) {
+            top: 30%;
+            left: 78%;
+            animation-delay: 1s;
+        }
+
+        .stars span:nth-child(3) {
+            top: 65%;
+            left: 20%;
+            animation-delay: 2s;
+        }
+
+        .stars span:nth-child(4) {
+            top: 42%;
+            left: 55%;
+            animation-delay: 1.5s;
+        }
+
+        .stars span:nth-child(5) {
+            top: 75%;
+            left: 82%;
+            animation-delay: 2.5s;
+        }
+
+        .stars span:nth-child(6) {
+            top: 15%;
+            left: 62%;
+            animation-delay: .5s;
+        }
+
+        .stars span:nth-child(7) {
+            top: 52%;
+            left: 90%;
+            animation-delay: 1.8s;
+        }
+
+        .stars span:nth-child(8) {
+            top: 82%;
+            left: 40%;
+            animation-delay: 2.2s;
+        }
+
+        @keyframes twinkle {
+
+            0% {
+                opacity: .2;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(2.2);
+            }
+
+            100% {
+                opacity: .2;
+                transform: scale(1);
+            }
+        }
+
+        /* =======================
+           Common Section
+        ======================== */
+
+        .section {
+            width: 1200px;
+            max-width: 92%;
+            margin: auto;
+            padding: 110px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            color: #003B73;
+            margin-bottom: 14px;
+        }
+
+        .section-title p {
+            color: #6d7c91;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        /* =======================
+           Intro
+        ======================== */
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .intro-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .intro-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .intro-text {
+            line-height: 2;
+            font-size: 17px;
+            color: #415367;
+        }
+
+        /* =======================
+           Cards
+        ======================== */
+
+        .stats {
+            margin-top: 70px;
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+
+            padding: 34px 20px;
+            text-align: center;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+
+            transition: .35s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .stat-card h3 {
+            font-size: 34px;
+            color: #005BAC;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            color: #68788f;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* =======================
+           Schedule
+        ======================== */
+
+        .schedule-wrapper {
+            background: #eef5fc;
+            padding: 100px 0;
+        }
+
+        .schedule-table {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #005BAC;
+            color: white;
+        }
+
+        th,
+        td {
+            padding: 22px 28px;
+            text-align: left;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        tbody tr {
+            transition: .3s;
+        }
+
+        tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        /* =======================
+           Footer
+        ======================== */
+
+        footer {
+            background: #003B73;
+            color: rgba(255, 255, 255, 0.82);
+
+            padding: 70px 0;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            width: 1200px;
+            max-width: 92%;
+            margin: auto;
+
+            display: flex;
+            justify-content: space-between;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .footer-title {
+            font-size: 28px;
+            color: white;
+            margin-bottom: 18px;
+        }
+
+        .footer-text {
+            line-height: 2;
+            font-size: 15px;
+        }
+
+        /* =======================
+           Responsive
+        ======================== */
+
+        @media (max-width: 980px) {
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .intro-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .floating-cards {
+                display: none;
+            }
+
+            nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+
+            .hero {
+                min-height: 680px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            th,
+            td {
+                padding: 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+
+    <div class="nav-container">
+
+        <div class="logo-area">
+
+            <div class="logo-title">
+                上海外国语大学
+            </div>
+
+            <div class="logo-sub">
+                    智启思教·AI赋能课堂思维转型研修营
+            </div>
+
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#hero">首页</a></li>
+                <li><a href="#intro">培训简介</a></li>
+                <li><a href="#layout">教室布局</a></li>
+                <li><a href="#schedule">培训时间表</a></li>
+            </ul>
+        </nav>
+
+    </div>
+
+</header>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+
+    <!-- 星光 -->
+    <div class="stars">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="hero-content">
+
+        <div class="hero-tag">
+            SHANGHAI INTERNATIONAL STUDIES UNIVERSITY
+        </div>
+
+        <h1>
+            智启思教・<br>
+            AI赋能课堂思维转型研修营
+        </h1>
+
+        <p>
+            聚焦AI赋能的情境化教学、混合式教学、
+            项目式教学等课堂创新模式，
+            探索人工智能时代课堂教学与教师思维转型的新路径。
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#" class="btn-primary">立即报名</a>
+        </div>
+
+    </div>
+
+    <!-- Floating Cards -->
+    <div class="floating-cards">
+
+        <div class="float-card">
+            <h3>时间</h3>
+            <p>
+                2026年6月13日<br>
+                08:00 - 15:40
+            </p>
+        </div>
+
+        <div class="float-card">
+            <h3>地点</h3>
+            <p>
+                上海外国语大学松江校区
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Intro -->
+<section class="section" id="intro">
+
+    <div class="section-title">
+        <h2>培训简介</h2>
+        <p>TRAINING INTRODUCTION</p>
+    </div>
+
+    <div class="intro-content">
+
+        <div class="intro-image">
+            <img src="../static/aa90e259374a3dd53c1224464b20031.jpg" alt="">
+        </div>
+
+        <div class="intro-text">
+
+            “智启思教・AI赋能课堂思维转型研修营”
+            聚焦AI赋能的情境化教学、混合式教学、
+            项目式教学等课堂创新模式，
+            面向上海外国语大学任课教师开展专题研修。
+
+            <br><br>
+
+            本次培训由2025级上外教技硕士研究生团队组织实施，
+            采用专题讲授、案例展示、AI实操体验、
+            小组讨论与成果展示相结合的方式开展。
+
+            <br><br>
+
+            培训共计1天3场，
+            覆盖生成式AI教学应用、
+            混合式课堂设计、
+            项目式学习等核心内容，
+            强调教师真实教学场景中的AI融合实践。
+
+        </div>
+
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>1天</h3>
+            <p>专题集中研修</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>3场</h3>
+            <p>AI教学主题培训</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>40-50</h3>
+            <p>教师参训规模</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>ClassIn</h3>
+            <p>课堂平台支持</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Layout -->
+<section class="section" id="layout">
+
+    <div class="section-title">
+        <h2>培训教室布局</h2>
+        <p>CLASSROOM LAYOUT</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>主讲区</h3>
+            <p>
+                前方投影、讲台、主控设备
+            </p>
+        </div>
+
+        <div class="stat-card">
+            <h3>实操区</h3>
+            <p>
+                各组独立桌面<br>
+                配备电源与网络
+            </p>
+        </div>
+
+        <div class="stat-card">
+            <h3>展示区</h3>
+            <p>
+                白板 / 投屏<br>
+                小组成果展示
+            </p>
+        </div>
+
+        <div class="stat-card">
+            <h3>物料区</h3>
+            <p>
+                培训资料<br>
+                茶歇与签到
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Schedule -->
+<section class="schedule-wrapper" id="schedule">
+
+    <div class="section">
+
+        <div class="section-title">
+            <h2>培训时间表</h2>
+            <p>TRAINING SCHEDULE</p>
+        </div>
+
+        <div class="schedule-table">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>时间</th>
+                    <th>活动内容概述</th>
+                    <th>主持人 / 主讲人</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr>
+                    <td>08:00 - 08:20</td>
+                    <td>会务相关：报到 + 领取材料</td>
+                    <td>教技团队</td>
+                </tr>
+
+                <tr>
+                    <td>08:20 - 08:30</td>
+                    <td>研修营启动仪式</td>
+                    <td>金慧</td>
+                </tr>
+
+                <!-- 第一场 -->
+
+                <tr style="background:#eef5ff;font-weight:bold;color:#005BAC;">
+                    <td colspan="3">
+                        第一场培训：AI赋能情境化教学（08:30 - 10:10）
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>08:30 - 08:40</td>
+                    <td>破冰活动：跨文化身份盲盒</td>
+
+                    <td rowspan="6" style="vertical-align:middle;line-height:2;">
+                        张恩祈<br>
+                        王梦恬<br>
+                        李染秋<br>
+                        张萌琦
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>08:40 - 08:45</td>
+                    <td>情境导入：“判断吧！代表团！”</td>
+                </tr>
+
+                <tr>
+                    <td>08:45 - 09:07</td>
+                    <td>情境素材创设：AI生成非语言交际情境素材包</td>
+                </tr>
+
+                <tr>
+                    <td>09:07 - 09:35</td>
+                    <td>情境体验：“情境教学设计师”智能体共建完整教学方案</td>
+                </tr>
+
+                <tr>
+                    <td>09:45 - 10:00</td>
+                    <td>情境应用：“情境教学设计师”智能体赋能课后口语实践</td>
+                </tr>
+
+                <tr>
+                    <td>10:00 - 10:10</td>
+                    <td>情境反思：反思与行动路径制定</td>
+                </tr>
+
+                <tr>
+                    <td>10:10 - 10:15</td>
+                    <td>休息</td>
+                    <td>-</td>
+                </tr>
+
+                <!-- 第二场 -->
+
+                <tr style="background:#eef5ff;font-weight:bold;color:#005BAC;">
+                    <td colspan="3">
+                        第二场培训：AI赋能混合式教学（10:15 - 12:30）
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>10:15 - 10:25</td>
+                    <td>开场互动</td>
+
+                    <td rowspan="5" style="vertical-align:middle;line-height:2;">
+                        马晓艳<br>
+                        杨蕤嫣<br>
+                        程旺怡
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>10:25 - 10:45</td>
+                    <td>“AI融合的混合式课堂教学”五要素框架</td>
+                </tr>
+
+                <tr>
+                    <td>10:45 - 11:10</td>
+                    <td>案例展示：MEAI平台 + AI辅助的批判性阅读混合式课堂</td>
+                </tr>
+
+                <tr>
+                    <td>11:20 - 11:45</td>
+                    <td>案例展示：多智能体协同的文本深度解读</td>
+                </tr>
+
+                <tr>
+                    <td>11:45 - 11:55</td>
+                    <td>每位教师完成一张“我的课程混合式改造单”</td>
+                </tr>
+
+                <tr>
+                    <td>11:10 - 11:20</td>
+                    <td>休息</td>
+                    <td>-</td>
+                </tr>
+
+                <tr>
+                    <td>11:55 - 14:00</td>
+                    <td>午休</td>
+                    <td>-</td>
+                </tr>
+
+                <!-- 第三场 -->
+
+                <tr style="background:#eef5ff;font-weight:bold;color:#005BAC;">
+                    <td colspan="3">
+                        第三场培训：AI赋能项目式教学（14:00 - 15:40）
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>14:00 - 14:10</td>
+                    <td>开场互动：能量唤醒 + 两真一假——项目式教学认知澄清</td>
+
+                    <td rowspan="6" style="vertical-align:middle;line-height:2;">
+                        邓旺芬<br>
+                        张繁锐<br>
+                        黄宇欣
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>14:10 - 14:15</td>
+                    <td>PBLWorks Gold Standard标杆案例——“革命审判”项目</td>
+                </tr>
+
+                <tr>
+                    <td>14:15 - 14:20</td>
+                    <td>Gold Standard PBL参考范式：成熟项目设计流程图</td>
+                </tr>
+
+                <tr>
+                    <td>14:20 - 14:25</td>
+                    <td>自由组队，组内选题</td>
+                </tr>
+
+                <tr>
+                    <td>14:25 - 14:50</td>
+                    <td>AI预演体验：用大语言模型生成流程 + 用AI模拟跑通</td>
+                </tr>
+
+                <tr>
+                    <td>14:50 - 15:15</td>
+                    <td>过程性评价设计</td>
+                </tr>
+
+                <tr>
+                    <td>15:15 - 15:25</td>
+                    <td>休息</td>
+                    <td>-</td>
+                </tr>
+
+                <tr>
+                    <td>15:25 - 15:30</td>
+                    <td>快闪分享</td>
+                    <td>-</td>
+                </tr>
+
+                <tr>
+                    <td>15:30 - 15:40</td>
+                    <td>总结复盘：分组成果展示 + 心愿便利贴</td>
+                    <td>-</td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <div class="footer-title">
+                智启思教・AI赋能课堂思维转型研修营
+            </div>
+
+            <div class="footer-text">
+                上海外国语大学教师发展专题研修项目<br>
+                Shanghai International Studies University
+            </div>
+
+        </div>
+
+        <div class="footer-text">
+            地址：上海外国语大学松江校区
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+
+</html>
